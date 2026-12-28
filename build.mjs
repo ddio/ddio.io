@@ -4,9 +4,6 @@ import { parse } from 'yaml'
 
 const SITE_URL = 'https://ddio.io/'
 const REPO_URL = 'https://github.com/ddio/ddio.io'
-// 文章和演講沒有「原始碼」可言，算開源比例時不計入。
-const NOT_SOFTWARE = new Set(['文章', '演講'])
-
 const esc = (value = '') =>
   String(value)
     .replaceAll('&', '&amp;')
@@ -14,24 +11,11 @@ const esc = (value = '') =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
 
-const isOpen = (work) =>
-  Boolean(work.repo || work.license) || (work.children ?? []).some(isOpen)
-
-function openSourceLine(topics) {
-  const works = topics.flatMap((t) => t.works).filter((w) => !NOT_SOFTWARE.has(w.kind))
-  const open = works.filter(isOpen).length
-  if (open === 0) return ''
-  return open === works.length
-    ? `這裡的 ${works.length} 件作品都找得到原始碼。`
-    : `這裡的 ${works.length} 件作品，有 ${open} 件找得到原始碼。`
-}
-
 function renderMeta(work) {
   const parts = []
   if (work.kind) parts.push(`<span class="kind">${esc(work.kind)}</span>`)
   if (work.with) parts.push(`<span class="with">${esc(work.with)}</span>`)
   if (work.repo) parts.push(`<a class="source" href="${esc(work.repo)}">原始碼</a>`)
-  if (work.license) parts.push(`<span class="license">${esc(work.license)}</span>`)
   return parts.length ? `<p class="meta">${parts.join('')}</p>` : ''
 }
 
@@ -41,7 +25,7 @@ function renderWork(work, depth = 0) {
     : esc(work.title)
   const heading = depth === 0 ? 'h3' : 'h4'
   // 只有標題的子項目（多半是文章）：類型併到年份旁邊，不另起一行。
-  const compact = depth > 0 && !work.summary && !work.repo && !work.license && !work.with
+  const compact = depth > 0 && !work.summary && !work.repo && !work.with
   const aside = [compact && work.kind, work.year].filter(Boolean).map(esc).join('　')
   const year = aside ? `<span class="year">${aside}</span>` : ''
   const summary = work.summary ? `<p class="summary">${esc(work.summary)}</p>` : ''
@@ -57,7 +41,7 @@ ${summary}${compact ? '' : renderMeta(work)}${children}
 function renderTopic(topic) {
   const intro = topic.intro ? `<p class="intro">${esc(topic.intro)}</p>` : ''
   return `<section class="topic" id="${esc(topic.id)}" aria-labelledby="${esc(topic.id)}-title">
-<div class="plate-wrap"><h2 class="plate" id="${esc(topic.id)}-title">${esc(topic.title)}</h2></div>
+<h2 class="topic-title" id="${esc(topic.id)}-title">${esc(topic.title)}</h2>
 <div class="topic-body">${intro}
 <ul class="works">${topic.works.map((w) => renderWork(w)).join('')}</ul>
 </div>
@@ -69,7 +53,6 @@ function renderPage({ profile, topics }) {
   const links = (profile.links ?? [])
     .map((l) => `<li><a href="${esc(l.url)}">${esc(l.title)}</a></li>`)
     .join('')
-  const openLine = openSourceLine(topics)
   return `<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
@@ -84,9 +67,6 @@ function renderPage({ profile, topics }) {
 <meta property="og:image" content="${SITE_URL}${esc(profile.avatar)}">
 <meta property="og:type" content="profile">
 <link rel="icon" href="${esc(profile.avatar)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -96,7 +76,6 @@ function renderPage({ profile, topics }) {
 <h1>${esc(profile.name)}</h1>
 <p class="keywords">${profile.keywords.map((k) => `<span>${esc(k)}</span>`).join('')}</p>
 <p class="bio">${esc(description)}</p>
-${openLine ? `<p class="open-line">${esc(openLine)}</p>` : ''}
 <ul class="profile-links">${links}</ul>
 </div>
 </header>

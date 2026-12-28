@@ -15,6 +15,7 @@ function renderMeta(work) {
   const parts = []
   if (work.kind) parts.push(`<span class="kind">${esc(work.kind)}</span>`)
   if (work.with) parts.push(`<span class="with">${esc(work.with)}</span>`)
+  if (work.role) parts.push(`<span class="role">${esc(work.role)}</span>`)
   if (work.repo) parts.push(`<a class="source" href="${esc(work.repo)}">原始碼</a>`)
   return parts.length ? `<p class="meta">${parts.join('')}</p>` : ''
 }

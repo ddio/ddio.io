@@ -115,7 +115,6 @@ await mkdir('dist', { recursive: true })
 await cp('src/assets', 'dist/assets', { recursive: true })
 await cp('src/style.css', 'dist/style.css')
 await writeFile('dist/index.html', renderPage(data))
-await writeFile('dist/CNAME', 'ddio.io\n')
 await writeFile('dist/.nojekyll', '')
 await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`)
 await writeFile(

@@ -26,6 +26,8 @@ npm run dev     # 改檔自動重建
 
 推上 `main` 後由 GitHub Actions 部署到 GitHub Pages。
 
+`ddio.io` 由 Cloudflare Worker（[`worker/worker.js`](worker/worker.js)）轉送到 GitHub Pages。Worker 很少需要改，改了要另外部署到 Cloudflare。
+
 ## 授權
 
 程式碼 MIT，文字內容 CC BY-SA 4.0。

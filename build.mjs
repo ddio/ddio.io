@@ -60,7 +60,7 @@ function renderPage({ profile, topics }) {
     image: SITE_URL + profile.avatar,
     description,
     knowsAbout: profile.keywords,
-    sameAs: (profile.links ?? []).map((l) => l.url),
+    sameAs: (profile.links ?? []).map((l) => l.url).filter((u) => u.startsWith('http')),
   }).replaceAll('<', '\\u003c')
   const links = (profile.links ?? [])
     .map((l) => `<li><a href="${esc(l.url)}">${esc(l.title)}</a></li>`)

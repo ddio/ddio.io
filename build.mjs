@@ -76,11 +76,13 @@ function renderPage({ profile, topics }) {
 <meta property="og:title" content="${esc(profile.name)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE_URL}">
-<meta property="og:image" content="${SITE_URL}${esc(profile.avatar)}">
+<meta property="og:image" content="${SITE_URL}assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="${esc(profile.name)}">
 <meta property="og:locale" content="zh_TW">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${jsonLd}</script>
 <link rel="icon" href="${esc(profile.avatar)}">
 <link rel="stylesheet" href="style.css">

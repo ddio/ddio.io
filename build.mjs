@@ -51,6 +51,17 @@ function renderTopic(topic) {
 
 function renderPage({ profile, topics }) {
   const description = profile.bio.replace(/\s+/g, ' ').trim()
+  // 給搜尋引擎的結構化資料；< 轉義避免內容提早結束 script。
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.name,
+    url: SITE_URL,
+    image: SITE_URL + profile.avatar,
+    description,
+    knowsAbout: profile.keywords,
+    sameAs: (profile.links ?? []).map((l) => l.url),
+  }).replaceAll('<', '\\u003c')
   const links = (profile.links ?? [])
     .map((l) => `<li><a href="${esc(l.url)}">${esc(l.title)}</a></li>`)
     .join('')
@@ -67,6 +78,10 @@ function renderPage({ profile, topics }) {
 <meta property="og:url" content="${SITE_URL}">
 <meta property="og:image" content="${SITE_URL}${esc(profile.avatar)}">
 <meta property="og:type" content="profile">
+<meta property="og:site_name" content="${esc(profile.name)}">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">${jsonLd}</script>
 <link rel="icon" href="${esc(profile.avatar)}">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -100,4 +115,13 @@ await cp('src/style.css', 'dist/style.css')
 await writeFile('dist/index.html', renderPage(data))
 await writeFile('dist/CNAME', 'ddio.io\n')
 await writeFile('dist/.nojekyll', '')
+await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`)
+await writeFile(
+  'dist/sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>${SITE_URL}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>
+</urlset>
+`,
+)
 console.log('built dist/index.html')

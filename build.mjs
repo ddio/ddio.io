@@ -86,6 +86,7 @@ ${topics.map(renderTopic).join('\n')}
 <footer>
 <p>程式碼 MIT，文字 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>。<a href="${REPO_URL}">這一頁的原始碼</a></p>
 </footer>
+<script data-goatcounter="https://ddio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 `

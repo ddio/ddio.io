@@ -1,0 +1,13 @@
+{
+  "name": "ddio.io",
+  "private": true,
+  "type": "module",
+  "description": "ddio 的個人首頁：作品倉庫",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node --watch-path=src --watch-path=works.yaml build.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  }
+}

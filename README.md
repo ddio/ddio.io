@@ -29,4 +29,4 @@ npm run dev     # 改檔自動重建
 
 ## 授權
 
-程式碼 MIT，文字內容 CC BY 4.0。
+程式碼 MIT，文字內容 CC BY-SA 4.0。

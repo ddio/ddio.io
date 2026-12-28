@@ -1,0 +1,250 @@
+# ddio.io 的全部內容。改這個檔，再跑 npm run build。
+#
+# 每筆作品的欄位：
+#   title    名稱（必填）
+#   url      主要連結
+#   year     年份或期間，字串，例如 "2026"、"2018–"
+#   kind     資料集、工具、網站、文章、演講、社群、服務、遊戲
+#   with     合作的組織或共同講者
+#   summary  一句話說明
+#   repo     公開原始碼的網址（有才填）
+#   license  開放授權（有才填）
+#   children 子專案、相關文章，欄位同上
+
+profile:
+  name: ddio
+  avatar: assets/avatar.jpg
+  keywords: [主婦, 居住, NGO 數位治理]
+  bio: >-
+    斜槓主婦，正在嘗試育兒與家務、寫程式，還有作功德之間的平衡。g0v
+    參與者，興趣是人宅跨界翻譯和居住議題，開放台灣民間租屋資料發起人。2026
+    年開始探索 AI 與 NGO／NPO 合作的方法。
+  links:
+    - title: GitHub
+      url: https://github.com/ddio
+    - title: Medium
+      url: https://medium.com/@ddio
+    - title: lab.ddio.io
+      url: https://lab.ddio.io/
+
+topics:
+  - id: housing
+    title: 居住
+    intro: ""
+    works:
+      - title: 開放台灣民間租屋資料
+        url: https://rentalhouse.g0v.ddio.io/
+        year: "2018–"
+        kind: 資料集
+        summary: 長期收集租屋平台上的公開物件，整理成統一格式，以 CC0 釋出，每月更新。
+        repo: https://github.com/g0v/tw-rental-house-data
+        license: 程式 MIT、資料 CC0
+        children:
+          - title: scrapy-tw-rental-house
+            url: https://pypi.org/project/scrapy-tw-rental-house/
+            kind: 工具
+            summary: 租屋網站爬蟲，發佈在 PyPI。
+          - title: 開租新架構：為何、如何，以及人機協作
+            url: https://rentalhouse.g0v.ddio.io/blog/post/2026-sep-new-architecture/
+            year: "2026"
+            kind: 文章
+          - title: 開租八月重啟，九月正式恢復
+            url: https://rentalhouse.g0v.ddio.io/blog/post/2026-aug-restart/
+            year: "2026"
+            kind: 文章
+
+      - title: Rentea Tuesday
+        url: https://medium.com/rentea-tuesday
+        year: "2019–"
+        kind: 社群
+        summary: 嘗試居住新解法的社群。
+        children:
+          - title: 社群共筆
+            url: https://g0v.hackmd.io/@ddio/rentea-tue
+            kind: 共筆
+          - title: 租出育兒宅
+            url: https://g0v.hackmd.io/@ddio-io/rebirth/
+            year: "2024"
+            kind: 子專案
+            children:
+              - title: 租屋族，也能一起打造育兒空間的三個秘訣
+                url: https://medium.com/rentea-tuesday/rental-parenting-house-2a409c750886
+                year: "2024"
+                kind: 文章
+              - title: 不只是「陪」產，讓我們一起孵出育兒空間吧
+                url: https://medium.com/rentea-tuesday/co-parenting-house-481fa0317a7a
+                year: "2024"
+                kind: 文章
+              - title: 協商入戶籍的可能路徑
+                url: https://medium.com/rentea-tuesday/rent-negoation-one-step-forward-47b8d8b1037c
+                year: "2024"
+                kind: 文章
+              - title: 聊聊入戶籍、報稅、續租修繕條款的過程與阻力
+                url: https://medium.com/rentea-tuesday/rent-negotiation-the-pushback-d6b288dc46e6
+                year: "2024"
+                kind: 文章
+          - title: 長租剛好
+            url: https://g0v.hackmd.io/@ddio/appropriate-rental-housing
+            year: "2023"
+            kind: 子專案
+            children:
+              - title: 20 年後，你想住在怎麼樣的城市裡？
+                url: https://medium.com/rentea-tuesday/appropriate-rental-housing-0-ce7bce64f43e
+                year: "2023"
+                kind: 文章
+          - title: 第一間房子
+            url: https://g0v.hackmd.io/@ddio/corent
+            year: "2022"
+            kind: 子專案
+            children:
+              - title: 划算舒適安全，我全都租！第一間房子完工入住
+                url: https://medium.com/rentea-tuesday/corentea-release-4d7eda6fd1fa
+                year: "2022"
+                kind: 文章
+              - title: 來給房客一個位子！用共同修繕，啟動老屋再生的循環
+                url: https://medium.com/rentea-tuesday/decor-with-tenant-community-615921e5e6c9
+                year: "2021"
+                kind: 文章
+          - title: 2024 Rentea 社群新年期許
+            url: https://medium.com/rentea-tuesday/2024-rentea-wishes-2bfef85ce40a
+            year: "2024"
+            kind: 文章
+          - title: 選擇租屋，也能建立永續的居住方案嗎？
+            url: https://medium.com/rentea-tuesday/%E9%81%B8%E6%93%87%E7%A7%9F%E5%B1%8B-%E4%B9%9F%E8%83%BD%E5%BB%BA%E7%AB%8B%E6%B0%B8%E7%BA%8C%E7%9A%84%E5%B1%85%E4%BD%8F%E6%96%B9%E6%A1%88%E5%97%8E-4ea401b3f081
+            year: "2020"
+            kind: 文章
+          - title: 以租代買，需要更多元的二房東模式
+            url: https://medium.com/rentea-tuesday/imaging-coop-rental-house-b60efce35b6b
+            year: "2019"
+            kind: 文章
+          - title: rentea-crawler
+            url: https://github.com/rentea-tw/rentea-crawler
+            year: "2019"
+            kind: 工具
+            summary: 即時反映租屋平台資料變動的爬蟲。
+            repo: https://github.com/rentea-tw/rentea-crawler
+            license: MIT
+
+      - title: 誰在用臉書招租？臉書租屋資料初探
+        url: https://lab.ddio.io/fb-rental-first-look/
+        year: "2026"
+        kind: 文章
+        summary: 拿 26 個臉書租屋社團一週的貼文，和同一週的 591 物件對照。
+        repo: https://github.com/ddio/ddio-lab
+        license: CC BY-SA 4.0
+
+      - title: 我想搬出去！
+        url: https://great-moving-era.ddio.io/
+        year: "2026"
+        kind: 工具
+        summary: 給搬家公司線上估價用的一頁家當說明，資料只存在自己的瀏覽器。
+        repo: https://github.com/ddio/great-moving-era
+
+  - id: ngo
+    title: NGO 數位治理
+    intro: ""
+    works:
+      - title: 8h-probe
+        url: https://8h-probe.ddio.io/
+        year: "2026–"
+        kind: 服務
+        summary: 用一個人日的時間，陪小型組織驗證一件 AI 能不能做的事。
+        repo: https://github.com/ddio/8h-probe
+        license: 程式 MIT、文字 CC BY 4.0
+        children:
+          - title: 案例紀錄
+            url: https://8h-probe.ddio.io/cases
+            kind: 文章
+
+      - title: 透明足跡
+        url: https://thaubing.gcaa.org.tw/
+        year: "2020–"
+        kind: 網站
+        with: 綠色公民行動聯盟
+        summary: 把企業的環境與永續資料攤開來，讓人查得到、比得了。
+        children:
+          - title: ESG 檢測儀
+            url: https://thaubing-esg.gcaa.org.tw/
+            year: "2021–"
+            kind: 網站
+            summary: 用更詳盡的 ESG 開放資料，看企業離永續轉型還有多遠。
+            repo: https://github.com/gcaa-org-tw/thaubing-esg
+          - title: company-report-toolkit
+            url: https://github.com/gcaa-org-tw/company-report-toolkit
+            year: "2023–"
+            kind: 工具
+            summary: 協助工人與 AI 把企業永續報告書轉成結構化資料。
+            repo: https://github.com/gcaa-org-tw/company-report-toolkit
+            license: MIT
+          - title: 排碳大戶觀測站
+            url: https://github.com/gcaa-org-tw/carbon-watch
+            year: "2025–"
+            kind: 網站
+            summary: 監測台灣主要企業與產業的碳排放表現。
+            repo: https://github.com/gcaa-org-tw/carbon-watch
+            license: MIT
+          - title: 掃了再買資料收集器
+            url: https://github.com/gcaa-org-tw/scan-n-buy-booster
+            year: "2020"
+            kind: 工具
+            summary: 「掃了再買」App 正式發行前的資料收集器。
+            repo: https://github.com/gcaa-org-tw/scan-n-buy-booster
+            license: MIT
+          - title: 資料驅動的社會倡議：談談「掃了再買 App」的發想與執行
+            url: https://summit.g0v.tw/2020/agenda/2020-12-05/5efa175bba206b030d66a3f3
+            year: "2020"
+            kind: 演講
+            with: g0v Summit 2020，與曾虹文
+
+      - title: 台南市議會觀測站
+        url: https://tcco.tnsprout.org/
+        year: "2022–"
+        kind: 網站
+        with: 台南新芽
+        summary: 看選區、找議員、搜質詢，涵蓋第三、四屆台南市議會。
+        repo: https://github.com/tainansprout/tainan-council-watch
+        license: MIT
+
+  - id: g0v
+    title: g0v／開源協作
+    intro: ""
+    works:
+      - title: g0v Summit 2020 網站
+        url: https://summit.g0v.tw/2020/
+        year: "2020"
+        kind: 網站
+        summary: 台灣零時政府雙年會的大會網站。
+        repo: https://github.com/g0v/summit2020
+        license: MIT
+      - title: 牧貓人：g0v 混亂有序開放協作專案管理
+        url: https://summit.g0v.tw/2020/agenda/2020-12-04/5edcffaeba206b030d66a2c6
+        year: "2020"
+        kind: 演講
+        with: g0v Summit 2020，與小班（ael）
+        summary: 以 Disfactory 和 Rentea 為例，談開源社群裡的專案管理。
+
+  - id: toys
+    title: 隨手小玩具
+    intro: ""
+    works:
+      - title: 堡圖
+        url: https://baotu.ddio.io/
+        year: "2026"
+        kind: 遊戲
+        summary: 以 1901 年臺灣二十廳為地圖的即時佔地遊戲。
+        repo: https://github.com/ddio/baotu
+        license: MIT
+      - title: no-such-person
+        url: https://no-such-person.ddio.io/
+        year: "2026"
+        kind: 工具
+        summary: 自動找出照片裡的人臉並戴上墨鏡，照片不離開瀏覽器。
+        repo: https://github.com/ddio/no-such-person
+        license: MIT
+      - title: dcash
+        url: https://dcash.ddio.io/
+        year: "2026"
+        kind: 工具
+        summary: GnuCash 的手機隨手記。
+        repo: https://github.com/ddio/dcash
+        license: MIT

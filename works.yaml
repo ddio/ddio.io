@@ -8,7 +8,6 @@
 #   with     合作的組織或共同講者
 #   summary  一句話說明
 #   repo     公開原始碼的網址（有才填）
-#   license  開放授權（有才填）
 #   children 子專案、相關文章，欄位同上
 
 profile:
@@ -38,7 +37,6 @@ topics:
         kind: 資料集
         summary: 長期收集租屋平台上的公開物件，整理成統一格式，以 CC0 釋出，每月更新。
         repo: https://github.com/g0v/tw-rental-house-data
-        license: 程式 MIT、資料 CC0
         children:
           - title: scrapy-tw-rental-house
             url: https://pypi.org/project/scrapy-tw-rental-house/
@@ -117,13 +115,6 @@ topics:
             url: https://medium.com/rentea-tuesday/imaging-coop-rental-house-b60efce35b6b
             year: "2019"
             kind: 文章
-          - title: rentea-crawler
-            url: https://github.com/rentea-tw/rentea-crawler
-            year: "2019"
-            kind: 工具
-            summary: 即時反映租屋平台資料變動的爬蟲。
-            repo: https://github.com/rentea-tw/rentea-crawler
-            license: MIT
 
       - title: 誰在用臉書招租？臉書租屋資料初探
         url: https://lab.ddio.io/fb-rental-first-look/
@@ -131,7 +122,6 @@ topics:
         kind: 文章
         summary: 拿 26 個臉書租屋社團一週的貼文，和同一週的 591 物件對照。
         repo: https://github.com/ddio/ddio-lab
-        license: CC BY-SA 4.0
 
       - title: 我想搬出去！
         url: https://great-moving-era.ddio.io/
@@ -150,7 +140,6 @@ topics:
         kind: 服務
         summary: 用一個人日的時間，陪小型組織驗證一件 AI 能不能做的事。
         repo: https://github.com/ddio/8h-probe
-        license: 程式 MIT、文字 CC BY 4.0
         children:
           - title: 案例紀錄
             url: https://8h-probe.ddio.io/cases
@@ -175,21 +164,18 @@ topics:
             kind: 工具
             summary: 協助工人與 AI 把企業永續報告書轉成結構化資料。
             repo: https://github.com/gcaa-org-tw/company-report-toolkit
-            license: MIT
           - title: 排碳大戶觀測站
             url: https://github.com/gcaa-org-tw/carbon-watch
             year: "2025–"
             kind: 網站
             summary: 監測台灣主要企業與產業的碳排放表現。
             repo: https://github.com/gcaa-org-tw/carbon-watch
-            license: MIT
           - title: 掃了再買資料收集器
             url: https://github.com/gcaa-org-tw/scan-n-buy-booster
             year: "2020"
             kind: 工具
             summary: 「掃了再買」App 正式發行前的資料收集器。
             repo: https://github.com/gcaa-org-tw/scan-n-buy-booster
-            license: MIT
           - title: 資料驅動的社會倡議：談談「掃了再買 App」的發想與執行
             url: https://summit.g0v.tw/2020/agenda/2020-12-05/5efa175bba206b030d66a3f3
             year: "2020"
@@ -203,7 +189,6 @@ topics:
         with: 台南新芽
         summary: 看選區、找議員、搜質詢，涵蓋第三、四屆台南市議會。
         repo: https://github.com/tainansprout/tainan-council-watch
-        license: MIT
 
   - id: g0v
     title: g0v／開源協作
@@ -215,7 +200,6 @@ topics:
         kind: 網站
         summary: 台灣零時政府雙年會的大會網站。
         repo: https://github.com/g0v/summit2020
-        license: MIT
       - title: 牧貓人：g0v 混亂有序開放協作專案管理
         url: https://summit.g0v.tw/2020/agenda/2020-12-04/5edcffaeba206b030d66a2c6
         year: "2020"
@@ -233,18 +217,15 @@ topics:
         kind: 遊戲
         summary: 以 1901 年臺灣二十廳為地圖的即時佔地遊戲。
         repo: https://github.com/ddio/baotu
-        license: MIT
       - title: no-such-person
         url: https://no-such-person.ddio.io/
         year: "2026"
         kind: 工具
         summary: 自動找出照片裡的人臉並戴上墨鏡，照片不離開瀏覽器。
         repo: https://github.com/ddio/no-such-person
-        license: MIT
       - title: dcash
         url: https://dcash.ddio.io/
         year: "2026"
         kind: 工具
         summary: GnuCash 的手機隨手記。
         repo: https://github.com/ddio/dcash
-        license: MIT

@@ -13,7 +13,6 @@ ddio 的個人首頁，目前是一頁作品倉庫：依關注的主題，列出
   kind: 工具          # 資料集、工具、網站、文章、演講、社群、服務、遊戲
   summary: 一句話說明
   repo: https://github.com/…   # 有公開原始碼才填
-  license: MIT                  # 有開放授權才填
   children: []                  # 子專案、相關文章
 ```
 
